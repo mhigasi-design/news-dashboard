@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief — 6 December 2026</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --surface: #131920;
+    --surface2: #1a2130;
+    --border: #2a3340;
+    --text: #e6edf3;
+    --muted: #7d8ea0;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+    --purple: #bc8cff;
+    --orange: #ffa657;
+    --teal: #39d353;
+    --gold: #ffd700;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px 16px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(88,166,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(88,166,255,0.025) 1px, transparent 1px);
+    background-size: 40px 40px;
+    animation: gridShift 30s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body > * { position: relative; z-index: 1; }
+
+  @keyframes gridShift {
+    0%   { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+  @keyframes tickerScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .section {
+    margin-bottom: 14px;
+    animation: fadeUp 0.45s ease both;
+  }
+  .section:nth-child(1) { animation-delay: 0.00s; }
+  .section:nth-child(2) { animation-delay: 0.06s; }
+  .section:nth-child(3) { animation-delay: 0.12s; }
+  .section:nth-child(4) { animation-delay: 0.18s; }
+  .section:nth-child(5) { animation-delay: 0.24s; }
+  .section:nth-child(6) { animation-delay: 0.30s; }
+  .section:nth-child(7) { animation-delay: 0.36s; }
+
+  /* ── HEADER ── */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    animation: fadeIn 0.4s ease both;
+    gap: 12px;
+  }
+  .header-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .logo {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: linear-gradient(135deg, #1f6feb, #388bfd);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 800; color: #fff;
+    box-shadow: 0 0 0 2px rgba(88,166,255,0.2);
+    flex-shrink: 0;
+  }
+  .header-title {
+    font-size: 19px; font-weight: 700; letter-spacing: -0.3px;
+    background: linear-gradient(90deg, #e6edf3 0%, #58a6ff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+  }
+  .header-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .live-dot {
+    display: inline-block; width: 6px; height: 6px;
+    background: var(--green); border-radius: 50%;
+    margin-right: 4px; vertical-align: middle;
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+  .date-badge {
+    text-align: right;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 7px 12px;
+    flex-shrink: 0;
+  }
+  .date-badge .day  { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; }
+  .date-badge .date { font-size: 16px; font-weight: 700; }
+
+  /* ── PANEL ── */
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    width: 100%;
+  }
+  .panel-head {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.9px;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .panel-body { padding: 14px 16px; }
+
+  /* ── WEATHER ── */
+  .wx-row1 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .wx-icon { font-size: 44px; line-height: 1; flex-shrink: 0; }
+  .wx-temp-block { flex-shrink: 0; }
+  .wx-temp {
+    font-size: 48px; font-weight: 800; color: var(--orange);
+    line-height: 1; letter-spacing: -3px;
+    display: inline;
+  }
+  .wx-unit { font-size: 22px; color: var(--muted); vertical-align: super; }
+  .wx-desc { margin-top: 4px; }
+  .wx-cond { font-size: 15px; font-weight: 600; color: var(--text); }
+  .wx-feels { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  .wx-stats {
+    display: flex;
+    gap: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+    flex-wrap: wrap;
+  }
+  .wx-stat {
+    flex: 1;
+    min-width: 80px;
+    text-align: center;
+    padding: 6px 10px;
+    border-right: 1px solid var(--border);
+  }
+  .wx-stat:last-child { border-right: none; }
+  .wx-stat-val   { font-size: 18px; font-weight: 700; }
+  .wx-stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-top: 3px; }
+
+  /* ── MARKETS TICKER ── */
+  .markets-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    width: 100%;
+  }
+  .ticker-outer {
+    display: flex;
+    align-items: stretch;
+    height: 48px;
+    overflow: hidden;
+    width: 100%;
+  }
+  .markets-label {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--surface2);
+    border-right: 1px solid var(--border);
+    padding: 0 14px;
+    font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.9px; color: var(--muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ticker-clip {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-track {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    animation: tickerScroll 40s linear infinite;
+    will-change: transform;
+    white-space: nowrap;
+  }
+  .ticker-track:hover { animation-play-state: paused; }
+  .tick {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 0 20px;
+    border-right: 1px solid rgba(42,51,64,0.5);
+    flex-shrink: 0;
+  }
+  .tick-name { font-size: 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .tick-val  { font-size: 14px; font-weight: 700; }
+  .tick-chg  { font-size: 11px; font-weight: 600; }
+  .up   { color: var(--green); }
+  .down { color: var(--red); }
+  .flat { color: var(--muted); }
+
+  /* ── 5-SECOND BRIEF ── */
+  .bullets-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .bullet-item {
+    display: flex; gap: 9px;
+    align-items: flex-start;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12.5px; line-height: 1.5; color: var(--text);
+  }
+  .bullet-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── TOP STORIES ── */
+  .stories-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .story-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+    transition: border-color 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .story-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+  }
+  .story-card.geo::before     { background: var(--red); }
+  .story-card.markets::before { background: var(--green); }
+  .story-card.conflict::before{ background: var(--orange); }
+  .story-card.culture::before { background: var(--teal); }
+  .story-card:hover { border-color: rgba(88,166,255,0.25); }
+
+  .story-meta {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 7px; gap: 6px;
+  }
+  .tag {
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.4px; padding: 2px 7px;
+    border-radius: 4px; border: 1px solid;
+    white-space: nowrap;
+  }
+  .tag.geo      { color: var(--red);    border-color: rgba(248,81,73,0.35);   background: rgba(248,81,73,0.09); }
+  .tag.markets  { color: var(--green);  border-color: rgba(63,185,80,0.35);   background: rgba(63,185,80,0.09); }
+  .tag.conflict { color: var(--orange); border-color: rgba(255,166,87,0.35);  background: rgba(255,166,87,0.09); }
+  .tag.culture  { color: var(--teal);   border-color: rgba(57,211,83,0.35);   background: rgba(57,211,83,0.09); }
+
+  .story-source { font-size: 10px; color: var(--muted); flex-shrink: 0; }
+  .story-headline {
+    font-size: 13px; font-weight: 600; line-height: 1.45; margin-bottom: 6px;
+  }
+  .story-headline a { color: var(--text); text-decoration: none; }
+  .story-headline a:hover { color: var(--accent); }
+  .story-summary { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+  /* ── RATES ── */
+  .rates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+  }
+  .rate-cell {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .rate-cell-label { font-size: 9px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 6px; }
+  .rate-cell-val   { font-size: 20px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+  .rate-trend {
+    display: inline-block;
+    font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.3px; padding: 2px 6px; border-radius: 4px;
+  }
+  .trend-up   { color: var(--red);   background: rgba(248,81,73,0.1); }
+  .trend-hold { color: var(--muted); background: rgba(125,142,160,0.1); }
+  .trend-na   { color: var(--yellow); background: rgba(210,153,34,0.1); }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 10px; color: var(--muted);
+    display: flex; flex-wrap: wrap; gap: 4px;
+    justify-content: space-between;
+    animation: fadeIn 0.6s ease 0.5s both;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-left">
+    <div class="logo">A</div>
+    <div>
+      <div class="header-title">Daily Brief</div>
+      <div class="header-sub"><span class="live-dot"></span>Sunday, 6 December 2026 · Hong Kong</div>
+    </div>
+  </div>
+  <div class="date-badge">
+    <div class="day">Wk 49 · 2026</div>
+    <div class="date">6 Dec</div>
+  </div>
+</div>
+
+<!-- 1. WEATHER -->
+<div class="section">
+  <div class="panel">
+    <div class="panel-head">🌦 Hong Kong Weather</div>
+    <div class="panel-body">
+      <div class="wx-row1">
+        <div class="wx-icon">🌤</div>
+        <div class="wx-temp-block">
+          <span class="wx-temp">24.5</span><span class="wx-unit">°C</span>
+        </div>
+        <div class="wx-desc">
+          <div class="wx-cond">Sunny periods, fog patches this morning</div>
+          <div class="wx-feels">Hot during the day · 92% humidity at 7am</div>
+        </div>
+      </div>
+      <div class="wx-stats">
+        <div class="wx-stat">
+          <div class="wx-stat-val">24–28°C</div>
+          <div class="wx-stat-label">Today's range</div>
+        </div>
+        <div class="wx-stat">
+          <div class="wx-stat-val" style="color:var(--accent)">75–95%</div>
+          <div class="wx-stat-label">Humidity range</div>
+        </div>
+        <div class="wx-stat">
+          <div class="wx-stat-val" style="color:var(--yellow)">Low</div>
+          <div class="wx-stat-label">UV Index</div>
+        </div>
+        <div class="wx-stat">
+          <div class="wx-stat-val">🌫</div>
+          <div class="wx-stat-label">Fog patches AM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. MARKETS TICKER -->
+<div class="section">
+  <div class="markets-wrap">
+    <div class="ticker-outer">
+      <div class="markets-label">📈 Markets</div>
+      <div class="ticker-clip">
+        <div class="ticker-track">
+          <div class="tick"><span class="tick-name">S&amp;P 500</span><span class="tick-val">7,297.07</span><span class="tick-chg down">▼ 1.47%</span></div>
+          <div class="tick"><span class="tick-name">Nasdaq</span><span class="tick-val">24,186.78</span><span class="tick-chg down">▼ 2.37%</span></div>
+          <div class="tick"><span class="tick-name">Hang Seng</span><span class="tick-val">22,272.52</span><span class="tick-chg down">▼ 1.17%</span></div>
+          <div class="tick"><span class="tick-name">ASX 200</span><span class="tick-val">9,161.90</span><span class="tick-chg up">▲ 0.44%</span></div>
+          <div class="tick"><span class="tick-name">US 10Y</span><span class="tick-val">5.02%</span><span class="tick-chg down">▼ 1.1%</span></div>
+          <div class="tick"><span class="tick-name">USD/HKD</span><span class="tick-val">7.834</span><span class="tick-chg flat">→ flat</span></div>
+          <div class="tick"><span class="tick-name">AUD/USD</span><span class="tick-val">0.6585</span><span class="tick-chg flat">→ flat</span></div>
+          <!-- duplicate for seamless loop -->
+          <div class="tick"><span class="tick-name">S&amp;P 500</span><span class="tick-val">7,297.07</span><span class="tick-chg down">▼ 1.47%</span></div>
+          <div class="tick"><span class="tick-name">Nasdaq</span><span class="tick-val">24,186.78</span><span class="tick-chg down">▼ 2.37%</span></div>
+          <div class="tick"><span class="tick-name">Hang Seng</span><span class="tick-val">22,272.52</span><span class="tick-chg down">▼ 1.17%</span></div>
+          <div class="tick"><span class="tick-name">ASX 200</span><span class="tick-val">9,161.90</span><span class="tick-chg up">▲ 0.44%</span></div>
+          <div class="tick"><span class="tick-name">US 10Y</span><span class="tick-val">5.02%</span><span class="tick-chg down">▼ 1.1%</span></div>
+          <div class="tick"><span class="tick-name">USD/HKD</span><span class="tick-val">7.834</span><span class="tick-chg flat">→ flat</span></div>
+          <div class="tick"><span class="tick-name">AUD/USD</span><span class="tick-val">0.6585</span><span class="tick-chg flat">→ flat</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. 5-SECOND BRIEF -->
+<div class="section">
+  <div class="panel">
+    <div class="panel-head">⚡ 5-Second Brief</div>
+    <div class="panel-body">
+      <div class="bullets-grid">
+        <div class="bullet-item"><span class="bullet-icon">🔴</span><span>US military executes Fort Hood gunman Nidal Hasan by firing squad — first US military execution since 1961, 17 years after he killed 13 at the Texas base</span></div>
+        <div class="bullet-item"><span class="bullet-icon">🟠</span><span>Separatist militants storm Barrick's Reko Diq copper-gold mine in Pakistan's Balochistan province — eight killed including three foreign nationals, hostages taken before security forces retook the site</span></div>
+        <div class="bullet-item"><span class="bullet-icon">🟠</span><span>Russian drones and missiles kill at least 12 across Ukraine, including a strike on a Christmas-tree gathering in Zaporizhzhia that injured five, two of them children</span></div>
+        <div class="bullet-item"><span class="bullet-icon">⚪</span><span>MI6 chief Blaise Metreweli warns AI poses "potentially catastrophic" risks and accuses Russia of escalating sabotage, assassination attempts and cyberattacks across Europe</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. TOP STORIES -->
+<div class="section">
+  <div class="panel">
+    <div class="panel-head">📰 Top Stories <span style="margin-left:6px;background:var(--border);border-radius:20px;padding:1px 8px;font-size:10px;">4</span></div>
+    <div class="panel-body">
+      <div class="stories-grid">
+
+        <div class="story-card geo">
+          <div class="story-meta">
+            <span class="tag geo">United States</span>
+            <span class="story-source">BBC · Al Jazeera</span>
+          </div>
+          <div class="story-headline">
+            <a href="https://www.bbc.com/news/articles/cv8e0507432jo" target="_blank">US military executes Fort Hood attacker by firing squad</a>
+          </div>
+          <div class="story-summary">Former Army Major Nidal Hasan, 56, was shot by a 14-soldier firing squad at Fort Hood, Texas, 17 years after killing 13 people at the base in 2009. It is the US military's first execution by firing squad since 1945 and its first execution of any kind since 1961. President Trump approved the method on Defense Secretary Pete Hegseth's recommendation but later blocked a plan to livestream it.</div>
+        </div>
+
+        <div class="story-card conflict">
+          <div class="story-meta">
+            <span class="tag conflict">Pakistan</span>
+            <span class="story-source">BBC · Al Jazeera</span>
+          </div>
+          <div class="story-headline">
+            <a href="https://www.bbc.com/news/articles/cm782xw1dw56o" target="_blank">Three foreigners among eight killed in militant attack on Pakistan mine</a>
+          </div>
+          <div class="story-summary">Separatist fighters blew open a gate and stormed a camp at Barrick Mining's Reko Diq copper-gold project in Balochistan, killing three foreign employees (one Australian, two South African), five Pakistanis and taking dozens hostage. Security forces evacuated over 1,000 workers and later killed all seven attackers. Barrick has suspended operations at the site, one of the world's largest undeveloped copper-gold deposits.</div>
+        </div>
+
+        <div class="story-card conflict">
+          <div class="story-meta">
+            <span class="tag conflict">Ukraine</span>
+            <span class="story-source">Guardian · Al Jazeera</span>
+          </div>
+          <div class="story-headline">
+            <a href="https://www.theguardian.com/world/2026/dec/05/russian-drones-target-people-gathering-round-christmas-tree-in-zaporizhzhia" target="_blank">Russian drones target Christmas-tree gathering in Zaporizhzhia as attacks kill 12 across Ukraine</a>
+          </div>
+          <div class="story-summary">A drone struck a group posing for photos beside Zaporizhzhia's main square Christmas tree, injuring five including a two-year-old girl and her baby brother — an attack Zelensky called "targeted, vile, brutal and completely cynical." It came amid a wider barrage of missiles and drones that killed at least 12 people nationwide, four of them in Kyiv, and damaged a dam near Kaniv.</div>
+        </div>
+
+        <div class="story-card geo">
+          <div class="story-meta">
+            <span class="tag geo">Geopolitics</span>
+            <span class="story-source">BBC · Guardian · Al Jazeera</span>
+          </div>
+          <div class="story-headline">
+            <a href="https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning" target="_blank">MI6 chief warns of "catastrophic risks" of AI and Russian cognitive warfare</a>
+          </div>
+          <div class="story-summary">In a rare public speech at the Doha Forum, MI6 chief Blaise Metreweli said AI could help rogue actors develop chemical, biological or cyber weapons and warned of a "world of unpeace" ahead. She said Russia was escalating sabotage, assassination attempts and espionage across Europe, with a surge in AI-driven disinformation expected. "Humans, not algorithms, must remain in control," she said.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. INTEREST RATES & INFLATION -->
+<div class="section">
+  <div class="panel">
+    <div class="panel-head">💰 Interest Rates &amp; Inflation</div>
+    <div class="panel-body">
+      <div class="rates-grid">
+        <div class="rate-cell">
+          <div class="rate-cell-label">US Fed Funds (eff.)</div>
+          <div class="rate-cell-val" style="color:var(--accent)">3.89%</div>
+          <span class="rate-trend trend-hold">Hold · decision Dec 9</span>
+        </div>
+        <div class="rate-cell">
+          <div class="rate-cell-label">US 10Y Yield</div>
+          <div class="rate-cell-val" style="color:var(--accent)">5.02%</div>
+          <span class="rate-trend trend-hold">Steady</span>
+        </div>
+        <div class="rate-cell">
+          <div class="rate-cell-label">RBA Cash Rate</div>
+          <div class="rate-cell-val" style="color:var(--red)">4.85%</div>
+          <span class="rate-trend trend-hold">Hold expected Dec 8</span>
+        </div>
+        <div class="rate-cell">
+          <div class="rate-cell-label">HIBOR 1M (HK)</div>
+          <div class="rate-cell-val" style="color:var(--muted)">N/A</div>
+          <span class="rate-trend trend-na">Unavailable (non-working day)</span>
+        </div>
+        <div class="rate-cell">
+          <div class="rate-cell-label">US PCE Infl. (Oct)</div>
+          <div class="rate-cell-val" style="color:var(--yellow)">3.8%</div>
+          <span class="rate-trend trend-up">Core 3.3%</span>
+        </div>
+        <div class="rate-cell">
+          <div class="rate-cell-label">AU CPI (Oct)</div>
+          <div class="rate-cell-val" style="color:var(--red)">4.9%</div>
+          <span class="rate-trend trend-up">Trimmed mean 3.8%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>🤖 Andy · 6 December 2026 · Sources: BBC, The Guardian, Al Jazeera, RBA, HKAB, Federal Reserve H.15, BEA, ABS, HKO</span>
+  <span><a href="https://mhigasi-design.github.io/news-dashboard" target="_blank" style="color:var(--accent);text-decoration:none;">🔗 mhigasi-design.github.io/news-dashboard</a> · Data: Fri 4 Dec close (US/HK/AU equities), live FX/yields · Not financial advice</span>
+</div>
+
+</body>
+</html>
